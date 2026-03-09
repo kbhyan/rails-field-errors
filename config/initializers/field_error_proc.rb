@@ -1,3 +1,5 @@
+# html_tag: the rendered HTML of the field itself
+# instance: the field helper context object for a specific attribute, an instance of ActionView::Helpers::InstanceTag
 ActionView::Base.field_error_proc = Proc.new do |html_tag, instance|
   # parse the element HTML using Nokogiri (built-in with Rails)
   doc = Nokogiri::HTML.fragment(html_tag)

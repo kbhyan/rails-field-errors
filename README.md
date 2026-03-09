@@ -1,24 +1,63 @@
-# README
+# Rails Field Errors Tutorial
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This repository accompanies my Medium tutorial on customizing Rails form field
+error rendering with `ActionView::Base.field_error_proc` and Tailwind CSS.
 
-Things you may want to cover:
+The app is a small Rails project with a `Post` model used to demonstrate:
 
-* Ruby version
+- Rails validation errors
+- Custom field error rendering via field_error_proc
+- Tailwind styling for invalid fields and inline error text
 
-* System dependencies
+## Tech Stack
 
-* Configuration
+- Ruby on Rails 8
+- SQLite
+- Tailwind CSS
 
-* Database creation
+## Quick Start (Local)
 
-* Database initialization
+1. Install dependencies:
 
-* How to run the test suite
+	```bash
+	bundle install
+	```
 
-* Services (job queues, cache servers, search engines, etc.)
+2. Set up the database:
 
-* Deployment instructions
+	```bash
+	bin/rails db:setup
+	```
 
-* ...
+3. Start the app:
+
+	```bash
+	bin/dev
+	```
+
+4. Open `http://localhost:3000`.
+
+## Dev Container Support
+
+This project is ready to run in a development container (devcontainer).
+
+- Open the repository in VS Code.
+- Reopen in container when prompted.
+- Run:
+
+  ```bash
+  bin/setup
+  bin/dev
+  ```
+
+Using the devcontainer gives you a consistent environment for the tutorial,
+including Ruby and toolchain dependencies preconfigured.
+
+## Key File for Tutorial
+
+The custom Rails field error rendering lives in:
+
+- `config/initializers/field_error_proc.rb`
+
+That initializer parses generated form input HTML, appends Tailwind error
+classes, and renders inline error text next to invalid fields.
